@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kostenvergleichsrechnung | NIVO Lernwelt</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="top"><div><a href="../../../#/lernwelt">NIVO Lernwelt</a><span>BwR · Klasse 9b</span></div></header>
+  <main>
+    <a class="jump" href="../">← Zur Zuordnungsaufgabe</a>
+    <h1>Kostenvergleichsrechnung</h1>
+    <section class="gate">
+      <p>Die nächste Aufgabe ist noch nicht freigegeben.</p>
+      <form id="release">
+        <label for="word">Freigabewort</label>
+        <input id="word" type="text" required autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button class="primary" type="submit">Aufgabe öffnen</button>
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <script>
+    document.querySelector("#release").addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.querySelector("#status").textContent = "Die Aufgabe und das Freigabewort folgen.";
+    });
+  </script>
+</body>
+</html>

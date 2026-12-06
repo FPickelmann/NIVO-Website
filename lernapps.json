@@ -42,5 +42,15 @@
     "date": "2026-10-11",
     "url": "",
     "grades": []
+  },
+  {
+    "title": "Kostenvergleichsrechnung",
+    "desc": "Ordne variable und fixe Kosten zu und vergleiche anschließend zwei Verpackungsmaschinen.",
+    "icon": "€",
+    "date": "2026-12-14",
+    "url": "lernwelt/kostenvergleichsrechnung/",
+    "grades": [
+      9
+    ]
   }
 ]

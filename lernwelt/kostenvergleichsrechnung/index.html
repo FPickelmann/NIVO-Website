@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Variable und fixe Kosten | NIVO Lernwelt</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="aufgabe.js"></script>
+</head>
+<body>
+  <header class="top"><div><a href="../../#/lernwelt">NIVO Lernwelt</a><span>BwR · Klasse 9b</span></div></header>
+  <main>
+    <a class="jump" href="kostenvergleich/">Direkt zur nächsten Aufgabe →</a>
+    <h1>Variable und fixe Kosten</h1>
+    <p>Ordne alle sieben Begriffe zu. Ziehe jede Karte in das passende Feld oder tippe zuerst auf die Karte und dann auf die Kostenart.</p>
+    <div id="queue" class="cards" aria-label="Noch nicht zugeordnete Begriffe"></div>
+    <div class="columns">
+      <section class="zone" data-zone="variable" aria-labelledby="variable">
+        <h2><button class="zone-button" type="button" id="variable">Variable Kosten</button></h2>
+        <div class="cards" data-cards="variable"></div>
+      </section>
+      <section class="zone" data-zone="fixed" aria-labelledby="fixed">
+        <h2><button class="zone-button" type="button" id="fixed">Fixe Kosten</button></h2>
+        <div class="cards" data-cards="fixed"></div>
+      </section>
+    </div>
+    <div class="actions">
+      <p id="progress" aria-live="polite"></p>
+      <button id="submit" class="primary" type="button" disabled>Zuordnung einloggen</button>
+    </div>
+    <section id="result" class="result" aria-labelledby="score" hidden>
+      <h2 id="score" tabindex="-1"></h2>
+      <p>Besprecht die Zuordnung gemeinsam in der Klasse.</p>
+      <a class="primary" href="kostenvergleich/">Weiter →</a>
+    </section>
+  </main>
+</body>
+</html>
