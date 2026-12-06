@@ -13,7 +13,8 @@ function part(tag, text, className) {
   return node;
 }
 
-if (sessionStorage.getItem(sessionKeys.decision) === "yes") {
+function showDecision() {
+  byId("locked").hidden = true;
   byId("decision").hidden = false;
   const choices = byId("offers");
   for (const model of models) {
@@ -67,6 +68,18 @@ if (sessionStorage.getItem(sessionKeys.decision) === "yes") {
     success.hidden = false;
     success.focus();
   });
-} else {
-  byId("locked").hidden = false;
 }
+
+byId("direct-gate").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (byId("direct-word").value.trim().toLowerCase() !== "vergleich") {
+    const feedback = byId("direct-message");
+    feedback.textContent = "Das Freigabewort stimmt noch nicht.";
+    feedback.hidden = false;
+    return;
+  }
+  sessionStorage.setItem(sessionKeys.decision, "yes");
+  showDecision();
+});
+
+if (sessionStorage.getItem(sessionKeys.decision) === "yes") showDecision();

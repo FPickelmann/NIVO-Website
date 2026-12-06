@@ -56,8 +56,11 @@ function equation(offer, key) {
 }
 
 function renderTable() {
+  let group = "";
   for (const row of rows) {
-    const tr = element("tr", "", row.section ? "group " + row.key : row.className);
+    if (row.section) group = row.key;
+    const className = row.section ? "group " + group : [group, row.className].filter(Boolean).join(" ");
+    const tr = element("tr", "", className);
     const heading = element("th", row.label);
     heading.scope = "row";
     tr.append(heading);
@@ -108,9 +111,35 @@ function inputField(label, placeholder, unit, expected, whole, parse, hintText) 
   input.inputMode = whole ? "numeric" : "decimal";
   input.placeholder = placeholder;
   input.autocomplete = "off";
-  wrapper.append(element("span", label, "sr-only"), input, element("span", unit));
+  const suffix = element("span", unit);
+  suffix.setAttribute("aria-hidden", "true");
+  wrapper.append(element("span", label, "sr-only"), input, suffix);
   active.fields.push({ input, expected, parse, hintText });
   return wrapper;
+}
+
+const formulaGuides = {
+  depreciation: {
+    title: "Lineare Abschreibung pro Jahr",
+    numerator: "Anschaffungskosten",
+    denominator: "Nutzungsdauer in Jahren",
+  },
+  interest: {
+    title: "Kalkulatorische Zinsen pro Jahr",
+    numerator: "AK · Zinssatz",
+    denominator: "2 · 100",
+  },
+};
+
+function showFormulaGuide(key) {
+  const box = byId("formula-guide");
+  const guide = formulaGuides[key];
+  box.replaceChildren();
+  box.hidden = !guide;
+  if (!guide) return;
+  const fraction = element("span", "", "formula-fraction");
+  fraction.append(element("span", guide.numerator), element("span", guide.denominator));
+  box.append(element("span", guide.title + " ="), fraction);
 }
 
 function openCalculation(offer, row, button) {
@@ -122,6 +151,7 @@ function openCalculation(offer, row, button) {
   }
   active = { offer, key, button, fields: [] };
   byId("calc-heading").textContent = row.label + " · Angebot " + offer.id;
+  showFormulaGuide(key);
   const formula = byId("formula");
   const term = (text) => element("span", text, "term");
   const operator = (text) => element("span", text);

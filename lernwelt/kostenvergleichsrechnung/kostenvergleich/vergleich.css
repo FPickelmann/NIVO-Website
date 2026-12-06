@@ -38,7 +38,7 @@ input[aria-invalid=true] {border:2px solid #a34a24;}
 .offer {display:flex;flex-direction:column;align-items:stretch;gap:.5rem;border:1px solid #bfccd5;border-radius:.85rem;padding:.7rem;text-align:left;background:var(--surface);color:var(--ink);}
 .offer[aria-pressed=true] {outline:3px solid #28604e;outline-offset:-3px;background:#eef5f0;}
 .offer strong {font-size:1.18rem;}
-.machine {display:block;width:min(100%,15rem);align-self:center;aspect-ratio:1;background-color:#f1f3f5;background-image:url(maschinen.png);background-repeat:no-repeat;background-size:200% 100%;border-radius:.5rem;}
+.machine {display:block;width:min(100%,15rem);align-self:center;aspect-ratio:1;background-color:#f1f3f5;background-image:url(maschinen-modern.jpg);background-repeat:no-repeat;background-size:200% 100%;border-radius:.5rem;}
 .machine-a {background-position:left center;}
 .machine-b {background-position:right center;}
 .offer small {font-size:.83rem;color:#465f69;}
@@ -55,3 +55,16 @@ input[aria-invalid=true] {border:2px solid #a34a24;}
   .offers {gap:.55rem;}
   .offer {padding:.5rem;}
 }
+
+tbody tr.variable:not(.group) > * {background:#f5effb;}
+tbody tr.fixed:not(.group) > * {background:#edf0f3;}
+tbody tr.variable.variable-sum > * {background:#e3d0f2;font-weight:750;}
+tbody tr.fixed.fixed-sum > * {background:#c9d2dc;font-weight:750;}
+tbody tr.grand-total > * {background:#ffedc3;color:#4b320c;font-weight:800;border-top:2px solid #a17326;}
+tr.variable .cell-button {background:#fffafe;border-color:#c6add8;}
+tr.fixed .cell-button {background:#f9fafc;border-color:#a9b8c5;}
+tr.grand-total .cell-button {background:#fff7e2;border-color:#b28b42;color:#4b320c;}
+.formula-guide {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.65rem .8rem;margin-top:.7rem;border-radius:.55rem;background:#edf0f3;font-weight:650;}
+.formula-fraction {display:inline-flex;flex-direction:column;text-align:center;line-height:1.3;}
+.formula-fraction > :first-child {border-bottom:1px solid currentColor;padding:.1rem .25rem;}
+.formula-fraction > :last-child {padding:.1rem .25rem;}

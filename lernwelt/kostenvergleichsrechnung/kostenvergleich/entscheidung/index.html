@@ -5,17 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kaufentscheidung | NIVO Lernwelt</title>
   <link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="../../kostenvergleich/vergleich.css?v=1">
-  <script type="module" src="entscheidung.js?v=1"></script>
+  <link rel="stylesheet" href="../../kostenvergleich/vergleich.css?v=2">
+  <script type="module" src="entscheidung.js?v=2"></script>
 </head>
 <body>
   <header class="top"><div><a href="../../../../#/lernwelt">NIVO Lernwelt</a><span>BwR · Klasse 9b</span></div></header>
   <main>
-    <a class="jump" href="../">← Zur ausgefüllten Rechentabelle</a>
-    <section id="locked" class="gate" hidden>
-      <h1>Die Abschlussfrage ist noch gesperrt</h1>
-      <p>Öffne die Rechentabelle und gib dort nach der Berechnung das zweite Freigabewort ein.</p>
-      <a class="primary" href="../">Zur Rechentabelle</a>
+    <a class="jump" href="../../">← Zur Kapitelübersicht</a>
+    <section id="locked" class="gate">
+      <h1>Kaufentscheidung</h1>
+      <form id="direct-gate">
+        <label for="direct-word">Freigabewort für die Abschlussfrage</label>
+        <input id="direct-word" type="text" required autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button class="primary" type="submit">Abschlussfrage öffnen</button>
+        <p id="direct-message" role="status" hidden></p>
+      </form>
     </section>
     <section id="decision" hidden>
       <h1>Welches Angebot soll NIVO kaufen?</h1>

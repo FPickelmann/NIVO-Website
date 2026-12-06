@@ -50,3 +50,10 @@ button:disabled { cursor: default; }
 
 .zone--pool {min-height:0;}
 .zone--pool .zone-button {background:#f0f3ef;}
+
+.chapters {display:grid;gap:.8rem;margin:1.55rem 0 0;padding:0;list-style:none;}
+.chapters a {display:grid;grid-template-columns:2.55rem minmax(0,1fr) auto;align-items:center;gap:.8rem;min-height:4.7rem;padding:.7rem 1rem;border:1px solid var(--border);border-radius:.8rem;background:var(--surface);color:var(--ink);text-decoration:none;}
+.chapters a:hover {background:#e8f1eb;border-color:#78998b;}
+.chapter-number {display:grid;place-items:center;aspect-ratio:1;border-radius:.55rem;background:#dfece5;font-weight:800;}
+.chapters strong,.chapters small {display:block;}
+.chapters small {margin-top:.22rem;color:#436052;line-height:1.4;}
