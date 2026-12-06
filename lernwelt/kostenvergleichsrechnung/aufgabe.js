@@ -2,10 +2,11 @@ const terms = [
   { id: "energy", label: "Energiekosten je Stück", answer: "variable" },
   { id: "interest", label: "Kalkulatorische Zinsen", answer: "fixed" },
   { id: "labor", label: "Personalkosten je Stück", answer: "variable" },
-  { id: "other-fixed", label: "Sonst. f. K./Jahr (Versicherung, Wartung etc.)", answer: "fixed" },
+  { id: "insurance", label: "Versicherung", answer: "fixed" },
   { id: "material", label: "Materialkosten je Stück", answer: "variable" },
   { id: "depreciation", label: "Lineare Abschreibung", answer: "fixed" },
-  { id: "other-variable", label: "Sonst. v. K./Jahr (Reparaturen etc.)", answer: "variable" },
+  { id: "repairs", label: "Reparaturkosten", answer: "variable" },
+  { id: "maintenance", label: "Wartung", answer: "fixed" },
 ];
 
 const placements = new Map();

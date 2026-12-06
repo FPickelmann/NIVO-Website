@@ -45,3 +45,6 @@ button:disabled { cursor: default; }
   .columns { gap: .5rem; }
   .zone-button, .card { padding-inline: .5rem; }
 }
+
+.given {padding:.7rem .85rem; border-inline-start:3px solid var(--accent); background:#e9f2ec; margin-bottom:.55rem;}
+.case-note {margin-bottom:1.15rem;}
