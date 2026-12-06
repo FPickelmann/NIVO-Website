@@ -4,11 +4,13 @@ const terms = [
   { id: "labor", label: "Personalkosten je Stück", answer: "variable" },
   { id: "insurance", label: "Versicherung", answer: "fixed" },
   { id: "material", label: "Materialkosten je Stück", answer: "variable" },
+  { id: "purchase", label: "Anschaffungskosten", answer: "unassigned" },
   { id: "depreciation", label: "Lineare Abschreibung", answer: "fixed" },
   { id: "repairs", label: "Reparaturkosten", answer: "variable" },
   { id: "maintenance", label: "Wartung", answer: "fixed" },
 ];
 
+const requiredPlacements = terms.filter((term) => term.answer !== "unassigned").length;
 const placements = new Map();
 const cards = new Map();
 const queue = document.querySelector("#queue");
@@ -27,14 +29,20 @@ function select(id) {
 }
 
 function updateProgress() {
-  progress.textContent = placements.size + " von " + terms.length + " zugeordnet";
-  submit.disabled = placements.size !== terms.length || submitted;
+  progress.textContent = placements.size > requiredPlacements
+    ? "Lege eine Karte in die Kartenablage zurück."
+    : placements.size + " von " + requiredPlacements + " zugeordnet";
+  submit.disabled = placements.size !== requiredPlacements || submitted;
 }
 
 function place(id, zone) {
   if (submitted || !cards.has(id)) return;
   const card = cards.get(id);
-  placements.set(id, zone.dataset.zone);
+  if (zone.dataset.zone === "unassigned") {
+    placements.delete(id);
+  } else {
+    placements.set(id, zone.dataset.zone);
+  }
   zone.querySelector(".cards").append(card);
   select(null);
   updateProgress();
@@ -82,9 +90,9 @@ for (const zone of document.querySelectorAll(".zone")) {
 }
 
 submit.addEventListener("click", () => {
-  if (submitted || placements.size !== terms.length) return;
+  if (submitted || placements.size !== requiredPlacements) return;
   submitted = true;
-  const correct = terms.filter((term) => placements.get(term.id) === term.answer).length;
+  const correct = terms.filter((term) => (placements.get(term.id) ?? "unassigned") === term.answer).length;
   for (const card of cards.values()) {
     card.disabled = true;
     card.draggable = false;
