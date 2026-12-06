@@ -59,7 +59,7 @@ function renderTable() {
   let group = "";
   for (const row of rows) {
     if (row.section) group = row.key;
-    const className = row.section ? "group " + group : [group, row.className].filter(Boolean).join(" ");
+    const className = row.section ? "group " + group : [row.key === "total" ? "" : group, row.className].filter(Boolean).join(" ");
     const tr = element("tr", "", className);
     const heading = element("th", row.label);
     heading.scope = "row";
