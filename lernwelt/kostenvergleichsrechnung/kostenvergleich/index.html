@@ -5,27 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kostenvergleichsrechnung | NIVO Lernwelt</title>
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../kostenvergleich/vergleich.css?v=1">
+  <script type="module" src="rechnen.js?v=1"></script>
 </head>
 <body>
   <header class="top"><div><a href="../../../#/lernwelt">NIVO Lernwelt</a><span>BwR · Klasse 9b</span></div></header>
   <main>
     <a class="jump" href="../">← Zur Zuordnungsaufgabe</a>
     <h1>Kostenvergleichsrechnung</h1>
-    <section class="gate">
-      <p>Die nächste Aufgabe ist noch nicht freigegeben.</p>
-      <form id="release">
+    <section id="gate" class="gate">
+      <form id="start">
         <label for="word">Freigabewort</label>
         <input id="word" type="text" required autocomplete="off" autocapitalize="none" spellcheck="false">
         <button class="primary" type="submit">Aufgabe öffnen</button>
-        <p id="status" role="status"></p>
+        <p id="start-message" role="status" hidden></p>
       </form>
     </section>
+    <section id="exercise" hidden>
+      <p>Wähle eine Tabellenzelle aus und berechne den fehlenden Betrag. Bereits gegebene Werte stehen in der Tabelle.</p>
+      <p class="calculator"><img src="taschenrechner.webp" alt="" width="44" height="44"> Taschenrechner erlaubt</p>
+      <p id="table-message" role="status" class="feedback" hidden></p>
+      <div id="table-frame" class="table-frame" role="region" aria-label="Kostenvergleich der beiden Angebote" tabindex="0">
+        <table id="comparison">
+          <colgroup><col><col><col></colgroup>
+          <thead><tr><th scope="col">Position</th><th scope="col">Angebot A</th><th scope="col">Angebot B</th></tr></thead>
+          <tbody id="costs"></tbody>
+        </table>
+      </div>
+      <section id="complete" class="gate" hidden>
+        <h2 tabindex="-1" id="complete-heading">Beide Angebote sind richtig berechnet.</h2>
+        <p>Warte auf das zweite Freigabewort.</p>
+        <form id="finish">
+          <label for="next-word">Freigabewort für die Abschlussfrage</label>
+          <input id="next-word" type="text" required autocomplete="off" autocapitalize="none" spellcheck="false">
+          <button class="primary" type="submit">Zur Abschlussfrage</button>
+          <p id="finish-message" role="status" hidden></p>
+        </form>
+      </section>
+    </section>
+    <dialog id="calculation" aria-labelledby="calc-heading">
+      <div class="dialog-heading">
+        <h2 id="calc-heading"></h2>
+        <button id="close" type="button" aria-label="Rechenfenster schließen">×</button>
+      </div>
+      <form id="calc-form" novalidate>
+        <div id="formula" class="formula"></div>
+        <p id="hint" role="status" class="feedback" hidden></p>
+        <button type="submit" class="primary">Rechnung prüfen</button>
+      </form>
+    </dialog>
   </main>
-  <script>
-    document.querySelector("#release").addEventListener("submit", (event) => {
-      event.preventDefault();
-      document.querySelector("#status").textContent = "Die Aufgabe und das Freigabewort folgen.";
-    });
-  </script>
 </body>
 </html>

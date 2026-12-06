@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kaufentscheidung | NIVO Lernwelt</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../kostenvergleich/vergleich.css?v=1">
+  <script type="module" src="entscheidung.js?v=1"></script>
+</head>
+<body>
+  <header class="top"><div><a href="../../../../#/lernwelt">NIVO Lernwelt</a><span>BwR · Klasse 9b</span></div></header>
+  <main>
+    <a class="jump" href="../">← Zur ausgefüllten Rechentabelle</a>
+    <section id="locked" class="gate" hidden>
+      <h1>Die Abschlussfrage ist noch gesperrt</h1>
+      <p>Öffne die Rechentabelle und gib dort nach der Berechnung das zweite Freigabewort ein.</p>
+      <a class="primary" href="../">Zur Rechentabelle</a>
+    </section>
+    <section id="decision" hidden>
+      <h1>Welches Angebot soll NIVO kaufen?</h1>
+      <div id="offers" class="offers" role="group" aria-label="Angebot auswählen"></div>
+      <section id="reason" class="gate" hidden>
+        <form id="reason-form" novalidate>
+          <div class="sentence">
+            <span>Das gewählte Angebot verursacht pro Jahr</span>
+            <label class="inline-input"><span class="sr-only">Kostenunterschied in Euro</span><input id="difference" type="text" inputmode="decimal" placeholder="00,00" autocomplete="off"><span aria-hidden="true">€</span></label>
+            <label class="inline-input"><span class="sr-only">Vergleichswort</span><input id="word-choice" type="text" placeholder="Vergleichswort" autocomplete="off" spellcheck="false"></label>
+            <span>Gesamtkosten als das andere Angebot.</span>
+          </div>
+          <p id="reason-message" role="status" class="feedback" hidden></p>
+          <button class="primary" type="submit">Entscheidung prüfen</button>
+        </form>
+      </section>
+      <p id="success" class="success" tabindex="-1" hidden></p>
+    </section>
+  </main>
+</body>
+</html>
