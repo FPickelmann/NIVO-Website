@@ -1,0 +1,12 @@
+.amortisation-total > * {background:#dae7f6;color:#263f61;font-weight:750;}
+.amortisation-total .cell-button {background:#f2f7fc;border-color:#a6bad2;color:#263f61;}
+.cell-button:disabled {background:#eef1f3;color:#4f626d;cursor:default;}
+.calculation-values {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:.35rem .7rem;
+  margin:1rem 0;
+}
+.calculation-values dd {margin:0;text-align:right;font-weight:650;}
+.next-link {display:inline-block;}
+.offer-payback {color:#263f61;font-weight:750;}
