@@ -41,7 +41,7 @@ main{width:min(100%,800px)}
 .scenario{font-size:clamp(1.05rem,3vw,1.3rem);margin:10px 0 16px}
 .progress{margin:8px 0;font-weight:650;font-size:.88rem}
 .case-heading:focus{outline:none}.back{margin-top:16px}
-.options{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.options .choice{width:100%;font-size:.92rem;padding:8px 10px}
+.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.options .choice{width:100%;min-width:0;justify-content:center;text-align:center;font-size:.92rem;padding:8px 10px}.options .choice span{min-width:0;hyphens:auto;overflow-wrap:anywhere}
 .replace{--category:#593b83;--tint:#eee8f9}
 .expand{--category:#873957;--tint:#fae3ee}
 .streamline{--category:#554706;--tint:#fff4ab}
@@ -50,7 +50,7 @@ main{width:min(100%,800px)}
 .answer-feedback[data-result=right]{color:#205336}
 .case-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:18px;border-top:1px solid var(--line);padding-top:13px}
 button:disabled{opacity:.52;cursor:default}
-@media(max-width:550px){.task-number{min-width:82px}}
+@media(max-width:550px){.task-number{min-width:82px}.options{gap:5px}.options .choice{flex-direction:column;justify-content:center;padding:6px 3px;font-size:clamp(.65rem,2.5vw,.82rem)}}
 </style>
 </head>
 <body>
@@ -213,7 +213,9 @@ function showCase() {
     radio.name = 'zuordnung';
     radio.value = option.id;
     radio.checked = option.id === answer.choice;
-    label.append(radio, option.label);
+    const caption = document.createElement('span');
+    caption.textContent = option.label;
+    label.append(radio, caption);
     options.append(label);
   }
   previous.disabled = index === 0;
