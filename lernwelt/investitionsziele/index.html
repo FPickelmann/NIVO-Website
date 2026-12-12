@@ -29,41 +29,68 @@ button:focus-visible,summary:focus-visible,.choice:focus-within,a:focus-visible{
 .actions{align-items:center;margin-top:14px}.result{margin-top:7px;min-height:1.5em;font-weight:730}
 details{margin-top:16px}summary{cursor:pointer;font-size:1.05rem;font-weight:750}details .intro{margin-top:9px}
 [hidden]{display:none!important}
-@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}}
+
+
+main{width:min(100%,800px)}
+.task-list{display:grid;gap:12px}
+.task-card{display:flex;align-items:center;text-align:left;width:100%;padding:0;overflow:hidden;background:var(--panel)}
+.task-number{align-self:stretch;display:grid;place-items:center;min-width:100px;padding:12px 8px;font-size:.88rem;color:#214f76;background:#e7f1fb}
+.task-card:nth-child(2) .task-number{color:#573582;background:#f0e9fa}
+.task-copy{flex:1;padding:13px 15px;display:grid;gap:2px}.task-copy strong{font-size:1.04rem}.task-copy small,.progress{color:#445c52}
+.arrow{padding-right:14px;color:var(--accent);font-size:1.3rem}
+.scenario{font-size:clamp(1.05rem,3vw,1.3rem);margin:10px 0 16px}
+.progress{margin:8px 0;font-weight:650;font-size:.88rem}
+.case-heading:focus{outline:none}.back{margin-top:16px}
+.options label{font-size:.92rem;padding:8px 10px}.options{gap:8px}
+.replace{--category:#593b83;--tint:#eee8f9}
+.expand{--category:#12615d;--tint:#def2ef}
+.streamline{--category:#893d52;--tint:#f8e6ed}
+.answer-feedback{margin-top:12px;min-height:1.5em;font-weight:680}
+.answer-feedback[data-result=wrong]{color:#8e3325}
+.answer-feedback[data-result=right]{color:#205336}
+.case-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:18px;border-top:1px solid var(--line);padding-top:13px}
+button:disabled{opacity:.52;cursor:default}
+@media(max-width:550px){.options{display:grid;grid-template-columns:1fr}.choice{width:100%}.task-number{min-width:82px}}
 </style>
 </head>
 <body>
 <header>NIVO · BwR-Selbstkontrolle</header>
 <main>
 <h1>Investitionsziele zuordnen</h1>
-<p class="intro"><strong>Ordne</strong> jeder Maßnahme von NIVO das vorrangige Investitionsziel zu. <strong>Prüfe</strong> anschließend deine Zuordnung.</p>
-
-<section class="panel" aria-labelledby="main-title">
-  <h2 id="main-title">1 · Maßnahmen bei NIVO</h2>
-  <div class="legend" aria-label="Zielarten">
-    <span class="chip economy">1 Ökonomisch</span>
-    <span class="chip people">2 Sozial</span>
-    <span class="chip nature">3 Ökologisch</span>
+<section id="overview" aria-labelledby="overview-title">
+  <h2 id="overview-title" class="intro" tabindex="-1">Wähle eine Aufgabe</h2>
+  <div class="task-list">
+    <button class="task-card" data-task="goals" type="button">
+      <span class="task-number">Aufgabe 1</span><span class="task-copy"><strong>Investitionsziele</strong><small>Neun Maßnahmen den Zielarten zuordnen</small><small data-count="goals"></small></span><span class="arrow" aria-hidden="true">→</span>
+    </button>
+    <button class="task-card" data-task="types" type="button">
+      <span class="task-number">Aufgabe 2</span><span class="task-copy"><strong>Investitionsarten</strong><small>Drei Fälle für Schnelle</small><small data-count="types"></small></span><span class="arrow" aria-hidden="true">→</span>
+    </button>
   </div>
-  <form id="main-exercise">
-    <div class="cards"></div>
-    <div class="actions"><button type="submit">Prüfen</button><button type="reset">Zurücksetzen</button></div>
-    <p class="result" aria-live="polite"></p>
-  </form>
 </section>
-<details class="panel" id="zusatzaufgabe">
-  <summary>2 · Zusatzaufgabe für Schnelle</summary>
-  <p class="intro"><strong>Ordne</strong> den drei Maßnahmen die passende Investitionsart zu. Verwende jede Investitionsart einmal.</p>
-  <form id="bonus-exercise">
-    <div class="cards"></div>
-    <div class="actions"><button type="submit">Prüfen</button><button type="reset">Zurücksetzen</button></div>
-    <p class="result" aria-live="polite"></p>
-  </form>
-</details>
+<section id="exercise" hidden aria-labelledby="exercise-title">
+  <button class="back" type="button">← Alle Aufgaben</button>
+  <div class="panel">
+    <h2 id="exercise-title" class="case-heading" tabindex="-1"></h2>
+    <p class="progress"></p>
+    <p class="instruction"></p>
+    <form>
+      <fieldset>
+        <legend class="scenario"></legend>
+        <div class="options"></div>
+      </fieldset>
+      <div class="actions"><button type="submit">Prüfen</button></div>
+      <p class="answer-feedback" role="status"></p>
+    </form>
+    <div class="case-nav">
+      <button id="previous" type="button">← Zurück</button>
+      <button id="next" type="button">Weiter →</button>
+    </div>
+  </div>
+</section>
 </main>
 <script>
 'use strict';
-
 const goalOptions = [
   { id: 'economy', label: 'Ökonomisch', hint: '1' },
   { id: 'people', label: 'Sozial', hint: '2' },
@@ -100,71 +127,130 @@ const cases = [
     goal: 'people', reason: 'NIVO schafft Ausbildungsmöglichkeiten für Jugendliche.' },
 ];
 
-function renderExercise(formId, items, options, key, reasonKey) {
-  const form = document.getElementById(formId);
-  const cards = form.querySelector('.cards');
-  const summary = form.querySelector('.result');
-  const rows = items.map((item, index) => {
-    const row = document.createElement('fieldset');
-    const title = document.createElement('legend');
-    title.textContent = (index + 1) + '. ' + item.text;
-    row.append(title);
+const tasks = {
+  goals: {
+    title: 'Aufgabe 1 · Investitionsziele',
+    instruction: 'Ordne der NIVO-Maßnahme das vorrangige Investitionsziel zu.',
+    cases, options: goalOptions, key: 'goal', reasonKey: 'reason',
+  },
+  types: {
+    title: 'Aufgabe 2 · Investitionsarten',
+    instruction: 'Ordne die passende Investitionsart zu. Verwende jede der drei Arten einmal.',
+    cases: cases.filter(item => item.type), options: investmentOptions, key: 'type', reasonKey: 'why',
+  },
+};
 
-    const choices = document.createElement('div');
-    choices.className = 'options';
-    for (const option of options) {
-      const label = document.createElement('label');
-      label.className = 'choice ' + option.id;
-      const input = document.createElement('input');
-      input.type = 'radio';
-      input.name = formId + '-' + index;
-      input.value = option.id;
-      label.append(input, (option.hint ? option.hint + ' ' : '') + option.label);
-      choices.append(label);
-    }
-    const feedback = document.createElement('p');
-    feedback.setAttribute('role', 'status');
-    feedback.hidden = true;
-    row.append(choices, feedback);
-    cards.append(row);
-    return { row, feedback };
-  });
+const overview = document.getElementById('overview');
+const exercise = document.getElementById('exercise');
+const heading = exercise.querySelector('h2');
+const progress = exercise.querySelector('.progress');
+const instruction = exercise.querySelector('.instruction');
+const scenario = exercise.querySelector('.scenario');
+const options = exercise.querySelector('.options');
+const feedback = exercise.querySelector('.answer-feedback');
+const previous = document.getElementById('previous');
+const next = document.getElementById('next');
+const answers = new Map(Object.entries(tasks).map(([id, task]) => [
+  id, task.cases.map(() => ({ choice: '', checked: false })),
+]));
+const positions = { goals: 0, types: 0 };
+let selectedTask = null;
 
-  function clearFeedback({ row, feedback }) {
-    delete row.dataset.result;
-    feedback.hidden = true;
-    feedback.textContent = '';
-  }
-  form.addEventListener('change', event => {
-    const changed = rows.find(entry => entry.row.contains(event.target));
-    if (changed) clearFeedback(changed);
-    summary.textContent = '';
-  });
-  form.addEventListener('reset', () => {
-    rows.forEach(clearFeedback);
-    summary.textContent = '';
-  });
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    let correct = 0;
-    rows.forEach(({ row, feedback }, index) => {
-      const chosen = row.querySelector('input:checked');
-      const item = items[index];
-      const isCorrect = chosen?.value === item[key];
-      if (isCorrect) correct++;
-      row.dataset.result = isCorrect ? 'right' : 'wrong';
-      feedback.textContent = isCorrect ? 'Richtig. ' + item[reasonKey]
-        : chosen ? 'Prüfe diese Zuordnung noch einmal.' : 'Wähle eine Antwort.';
-      feedback.hidden = false;
-    });
-    summary.textContent = correct === rows.length
-      ? 'Alle ' + rows.length + ' Zuordnungen sind richtig.'
-      : correct + ' von ' + rows.length + ' richtig. Du kannst deine Auswahl korrigieren.';
-  });
+function solved(id) {
+  const task = tasks[id];
+  return answers.get(id).filter((answer, index) =>
+    answer.checked && answer.choice === task.cases[index][task.key]).length;
 }
 
-renderExercise('main-exercise', cases, goalOptions, 'goal', 'reason');
-renderExercise('bonus-exercise', cases.filter(item => item.type), investmentOptions, 'type', 'why');
+function showOverview() {
+  exercise.hidden = true;
+  overview.hidden = false;
+  overview.querySelectorAll('[data-count]').forEach(label => {
+    const id = label.dataset.count;
+    label.textContent = solved(id) + ' von ' + tasks[id].cases.length + ' gelöst';
+  });
+  document.getElementById('overview-title').focus();
+}
+
+function showFeedback(answer, item, task) {
+  delete feedback.dataset.result;
+  feedback.textContent = '';
+  if (!answer.checked) return;
+  const correct = answer.choice === item[task.key];
+  feedback.dataset.result = correct ? 'right' : 'wrong';
+  feedback.textContent = correct ? 'Richtig. ' + item[task.reasonKey]
+    : answer.choice ? 'Prüfe diese Zuordnung noch einmal.' : 'Wähle eine Antwort.';
+}
+
+function showCase() {
+  const task = tasks[selectedTask];
+  const index = positions[selectedTask];
+  const item = task.cases[index];
+  const answer = answers.get(selectedTask)[index];
+  overview.hidden = true;
+  exercise.hidden = false;
+  heading.textContent = task.title;
+  progress.textContent = 'Fall ' + (index + 1) + ' von ' + task.cases.length
+    + ' · ' + solved(selectedTask) + ' gelöst';
+  instruction.textContent = task.instruction;
+  scenario.textContent = item.text;
+  options.replaceChildren();
+  for (const option of task.options) {
+    const label = document.createElement('label');
+    label.className = 'choice ' + option.id;
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'zuordnung';
+    radio.value = option.id;
+    radio.checked = option.id === answer.choice;
+    label.append(radio, option.label);
+    options.append(label);
+  }
+  previous.disabled = index === 0;
+  next.textContent = index + 1 === task.cases.length ? 'Zur Aufgabenübersicht →' : 'Weiter →';
+  showFeedback(answer, item, task);
+  heading.focus();
+  exercise.scrollIntoView({ block: 'start' });
+}
+
+overview.querySelectorAll('[data-task]').forEach(button => {
+  button.addEventListener('click', () => {
+    selectedTask = button.dataset.task;
+    showCase();
+  });
+});
+exercise.querySelector('.back').addEventListener('click', showOverview);
+previous.addEventListener('click', () => {
+  positions[selectedTask]--;
+  showCase();
+});
+next.addEventListener('click', () => {
+  if (positions[selectedTask] + 1 === tasks[selectedTask].cases.length) {
+    showOverview();
+    return;
+  }
+  positions[selectedTask]++;
+  showCase();
+});
+exercise.querySelector('form').addEventListener('change', event => {
+  const index = positions[selectedTask];
+  const answer = answers.get(selectedTask)[index];
+  answer.choice = event.target.value;
+  answer.checked = false;
+  showFeedback(answer, tasks[selectedTask].cases[index], tasks[selectedTask]);
+  progress.textContent = 'Fall ' + (index + 1) + ' von ' + tasks[selectedTask].cases.length
+    + ' · ' + solved(selectedTask) + ' gelöst';
+});
+exercise.querySelector('form').addEventListener('submit', event => {
+  event.preventDefault();
+  const task = tasks[selectedTask];
+  const index = positions[selectedTask];
+  const answer = answers.get(selectedTask)[index];
+  answer.checked = true;
+  showFeedback(answer, task.cases[index], task);
+  progress.textContent = 'Fall ' + (index + 1) + ' von ' + task.cases.length
+    + ' · ' + solved(selectedTask) + ' gelöst';
+});
 </script>
 </body>
 </html>

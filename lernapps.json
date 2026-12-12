@@ -52,5 +52,15 @@
     "grades": [
       9
     ]
+  },
+  {
+    "title": "Investitionsziele bei NIVO",
+    "desc": "Ordne NIVO-Maßnahmen den passenden Investitionszielen und Investitionsarten zu.",
+    "icon": "↗",
+    "date": "2026-12-15",
+    "url": "lernwelt/investitionsziele/",
+    "grades": [
+      9
+    ]
   }
 ]
