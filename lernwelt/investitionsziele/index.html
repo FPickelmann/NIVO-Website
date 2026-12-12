@@ -41,16 +41,16 @@ main{width:min(100%,800px)}
 .scenario{font-size:clamp(1.05rem,3vw,1.3rem);margin:10px 0 16px}
 .progress{margin:8px 0;font-weight:650;font-size:.88rem}
 .case-heading:focus{outline:none}.back{margin-top:16px}
-.options label{font-size:.92rem;padding:8px 10px}.options{gap:8px}
+.options{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.options .choice{width:100%;font-size:.92rem;padding:8px 10px}
 .replace{--category:#593b83;--tint:#eee8f9}
-.expand{--category:#12615d;--tint:#def2ef}
-.streamline{--category:#893d52;--tint:#f8e6ed}
+.expand{--category:#873957;--tint:#fae3ee}
+.streamline{--category:#554706;--tint:#fff4ab}
 .answer-feedback{margin-top:12px;min-height:1.5em;font-weight:680}
 .answer-feedback[data-result=wrong]{color:#8e3325}
 .answer-feedback[data-result=right]{color:#205336}
 .case-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:18px;border-top:1px solid var(--line);padding-top:13px}
 button:disabled{opacity:.52;cursor:default}
-@media(max-width:550px){.options{display:grid;grid-template-columns:1fr}.choice{width:100%}.task-number{min-width:82px}}
+@media(max-width:550px){.task-number{min-width:82px}}
 </style>
 </head>
 <body>
@@ -64,7 +64,7 @@ button:disabled{opacity:.52;cursor:default}
       <span class="task-number">Aufgabe 1</span><span class="task-copy"><strong>Investitionsziele</strong><small>Neun Maßnahmen den Zielarten zuordnen</small><small data-count="goals"></small></span><span class="arrow" aria-hidden="true">→</span>
     </button>
     <button class="task-card" data-task="types" type="button">
-      <span class="task-number">Aufgabe 2</span><span class="task-copy"><strong>Investitionsarten</strong><small>Drei Fälle für Schnelle</small><small data-count="types"></small></span><span class="arrow" aria-hidden="true">→</span>
+      <span class="task-number">Aufgabe 2</span><span class="task-copy"><strong>Investitionsarten</strong><small>Sechs Fälle für Schnelle</small><small data-count="types"></small></span><span class="arrow" aria-hidden="true">→</span>
     </button>
   </div>
 </section>
@@ -127,6 +127,16 @@ const cases = [
     goal: 'people', reason: 'NIVO schafft Ausbildungsmöglichkeiten für Jugendliche.' },
 ];
 
+const investmentCases = [
+  ...cases.filter(item => item.type),
+  { text: 'NIVO ersetzt ein verschlissenes Förderband durch ein gleich leistungsfähiges Modell, damit die Verpackungslinie weiterlaufen kann.',
+    type: 'replace', why: 'Das neue Förderband übernimmt die Funktion des alten. Die Kapazität bleibt gleich.' },
+  { text: 'NIVO kauft einen Etikettierer, um dieselbe Zahl an Flaschen mit weniger Arbeitszeit zu etikettieren.',
+    type: 'streamline', why: 'Das Etikettieren wird effizienter. Für dieselbe Menge ist weniger Arbeitszeit nötig.' },
+  { text: 'NIVO installiert eine zweite Abfüllanlage, um künftig mehr Flaschen pro Schicht abfüllen zu können.',
+    type: 'expand', why: 'Die zusätzliche Anlage erhöht die Abfüllkapazität.' },
+];
+
 const tasks = {
   goals: {
     title: 'Aufgabe 1 · Investitionsziele',
@@ -135,8 +145,8 @@ const tasks = {
   },
   types: {
     title: 'Aufgabe 2 · Investitionsarten',
-    instruction: 'Ordne die passende Investitionsart zu. Verwende jede der drei Arten einmal.',
-    cases: cases.filter(item => item.type), options: investmentOptions, key: 'type', reasonKey: 'why',
+    instruction: 'Ordne die passende Investitionsart zu. Jede der drei Investitionsarten kommt zweimal vor.',
+    cases: investmentCases, options: investmentOptions, key: 'type', reasonKey: 'why',
   },
 };
 
